@@ -1,0 +1,17 @@
+.venv/
+venv/
+env/
+data/raw/
+data/processed/
+*.csv
+*.parquet
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.ipynb_checkpoints/
+.env
+.DS_Store
+Thumbs.db
+mlruns/
+.dvc/cache/
