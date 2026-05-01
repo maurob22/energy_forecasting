@@ -1,0 +1,20 @@
+project:
+  name: "energy_forecasting"
+  version: "0.1.0"
+
+data:
+  raw_dir: "data/raw"
+  precessed_dir: "data/processed"
+
+terna:
+  base_url: "https://www.terna.it/it/sistema-elettrico/transparency-report/total-load"
+
+open_meteo:
+  base_url: "https://api.open-meteo.com/v1/forecast"
+  historical_url: "https://archive-api.open-meteo.com/v1/archive"
+  latitude: 41.9  # Roma 
+  longitude: 12.5
+
+dates:
+  start: "2019-01-01"
+  end: "2024-12-31"
