@@ -3,16 +3,22 @@ from terna_loader import download_opsd_italy, load_and_filter_italy
 from weather_loader import download_weather_italy, load_weather
 import pandas as pd
 
-def main():
-    Path("data/raw").mkdir(parents=True, exist_ok=True)
-    Path("data/processed").mkdir(parents=True, exist_ok=True)
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-    load_path = download_opsd_italy()
+RAW_DIR       = PROJECT_ROOT / "data" / "raw"
+PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+
+def main():
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+
+    load_path = download_opsd_italy(save_dir=RAW_DIR)
     df_load = load_and_filter_italy(load_path)
 
     weather_path = download_weather_italy(
         start_date="2019-01-01",
-        end_date="2025-12-31"
+        end_date="2025-12-31",
+        save_dir=RAW_DIR
     )
     df_weather = load_weather(weather_path)
 
@@ -25,7 +31,7 @@ def main():
     print(df.head())
     print(df.dtypes)
 
-    out_path = Path("data/processed/energy_weather_merged.parquet")
+    out_path = Path(PROCESSED_DIR/ "energy_weather_merged.parquet")
     df.to_parquet(out_path)
     print(f"\nDataset processato salvato: {out_path}")
 

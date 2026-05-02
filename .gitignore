@@ -1,10 +1,10 @@
 .venv/
 venv/
 env/
-data/raw/
-data/processed/
-*.csv
-*.parquet
+data/raw/*.csv
+data/raw/*.parquet
+data/processed/*.csv
+data/processed/*.parquet
 __pycache__/
 *.pyc
 *.pyo

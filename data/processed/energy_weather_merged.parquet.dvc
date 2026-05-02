@@ -1,0 +1,5 @@
+outs:
+- md5: b779ea1316cae4df0617888afdb1ff78
+  size: 308522
+  hash: md5
+  path: energy_weather_merged.parquet
